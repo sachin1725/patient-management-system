@@ -3,7 +3,9 @@
 *.iml
 
 # Database files
-db/
+# Ignore everything in db folder
+db/**
+
 
 **/target/
 
