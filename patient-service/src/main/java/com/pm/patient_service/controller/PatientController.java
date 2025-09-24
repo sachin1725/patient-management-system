@@ -23,7 +23,7 @@ public class PatientController {
         this.patientService = patientService;
     }
 
-    @GetMapping()
+    @GetMapping
     public ResponseEntity<List<PatientResponseDTO>> getPatients() {
         List<PatientResponseDTO> patients = patientService.getPatients();
         return ResponseEntity.ok().body(patients);
@@ -32,13 +32,11 @@ public class PatientController {
     @PostMapping
     public ResponseEntity<PatientResponseDTO> createPatient(@Validated({Default.class, CreatePatientValidationGroup.class}) @RequestBody PatientRequestDTO patientRequestDTO) {
         PatientResponseDTO patientResponseDTO = patientService.createPatient(patientRequestDTO);
-
         return ResponseEntity.ok().body(patientResponseDTO);
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<PatientResponseDTO> updatePatient(@PathVariable("id") UUID id, @Validated(Default.class) @RequestBody PatientRequestDTO requestDTO) {
-
         PatientResponseDTO patientResponseDTO = patientService.updatePatient(id, requestDTO);
         return ResponseEntity.ok().body(patientResponseDTO);
     }

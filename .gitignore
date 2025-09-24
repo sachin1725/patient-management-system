@@ -1,0 +1,12 @@
+# IntelliJ IDEA project files
+.idea/
+*.iml
+
+# Database files
+db/
+
+**/target/
+
+# Optional: OS file
+.DS_Store
+Thumbs.db
